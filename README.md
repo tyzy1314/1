@@ -2,6 +2,12 @@
 
 Hyper-Vocal is a vocal-cord lesion classification project. The runtime is now aligned around full-image classification, with `ConvNeXt-Tiny` as the primary model path.
 
+## Project Status
+
+- Active main path: plain full-image `ConvNeXt-Tiny`
+- Experimental path: `convnext_tiny_feature_fusion` is retained only as a documented negative-result experiment
+- Legacy path: ROI / YOLO code is preserved under `legacy/roi_yolo_pipeline/` for history and optional ablation only
+
 ## Current Direction
 
 - Primary runtime: full-image `ConvNeXt-Tiny`
@@ -16,6 +22,13 @@ Hyper-Vocal is a vocal-cord lesion classification project. The runtime is now al
 - Full-image inference: `inference.py`
 - Evaluation: `evaluate.py`
 - Experiments: `run_experiments.py`
+
+## Documentation
+
+- [PROJECT_STATUS.md](PROJECT_STATUS.md)
+- [REPO_STRUCTURE.md](REPO_STRUCTURE.md)
+- [LEGACY_NOTES.md](LEGACY_NOTES.md)
+- [GIT_PUSH_GUIDE.md](GIT_PUSH_GUIDE.md)
 
 ## Setup
 
