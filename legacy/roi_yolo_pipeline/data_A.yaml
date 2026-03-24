@@ -1,0 +1,13 @@
+# data_A.yaml - 用于 Model A (声带定位)
+
+# 数据集路径 (建议写绝对路径，防止出错)
+path: C:\Users\太阳\Desktop\python\7\dataset_A
+train: images\train
+val: images\val
+
+# 类别数量 (Model A 只有 1 类：声带)
+nc: 1
+
+# 类别名称
+names:
+  0: vocal_cord

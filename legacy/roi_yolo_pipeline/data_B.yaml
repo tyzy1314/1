@@ -1,0 +1,12 @@
+path: C:/Users/太阳/Desktop/python/7/dataset_B
+train: images/train
+val: images/val
+nc: 7
+names:
+  0: granuloma
+  1: hemangioma
+  2: hyperplasia
+  3: laryngitis
+  4: leuko
+  5: nodule
+  6: polyp
