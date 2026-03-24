@@ -1,0 +1,173 @@
+# ================= Hyper-Vocal 系统配置文件 =================
+
+# 路径配置
+paths:
+  # 模型路径
+  model_a: "runs/segment/model_A_anatomy/weights/best.pt"
+  model_b: "runs/detect/model_B_final2/weights/best.pt"
+  model_c: "best_medclip_adapter.pth"
+  full_image_medclip: "best_medclip_adapter.pth"
+  full_image_convnext: "best_convnext_tiny_full_image.pth"
+  full_image_convnext_feature_fusion: "best_convnext_tiny_feature_fusion.pth"
+  primary_classifier: "best_convnext_tiny_full_image.pth"
+  rag_database: "rag_database.pkl"
+  
+  # 数据路径
+  dataset_root: "C:/Users/太阳/Desktop/python/7"
+  dataset_cls: "dataset_cls_final"
+  vocal_cord_images: "vocal_cord_images"
+  
+  # 输出路径
+  output_dir: "output"
+  log_dir: "logs"
+
+# 模型配置
+model:
+  clip_model_name: "openai/clip-vit-base-patch32"
+  clip_local_path: null        # 可选：显式指定本地模型目录
+  clip_prefer_local: true      # 优先从本地HF缓存加载，再按策略决定是否联网
+  clip_local_files_only: false # 设为true时仅允许本地/缓存加载，不访问网络
+  clip_use_safetensors: true   # 本地仅有bin权重时会自动回退
+  clip_cache_dir: null         # 可选：自定义HF缓存目录
+  device: "cuda"  # cuda 或 cpu
+  batch_size: 32
+  image_size: 224
+
+runtime:
+  primary_architecture: "convnext_tiny"
+  primary_pipeline: "full_image_classifier"
+
+feature_fusion:
+  handcrafted_dim: 10
+  handcrafted_hidden_dim: 64
+  fusion_hidden_dim: 256
+
+# 推理阈值配置
+thresholds:
+  # Model A (分割)
+  segmentation_conf: 0.25
+  
+  # Model B (检测)
+  detection_conf: 0.08
+  strong_detection_conf: 0.40  # 降低强检测阈值
+  
+  # 特征专家阈值
+  redness_extreme: 0.90   # 仅在极高红度时无条件判定为喉炎
+  redness_high: 0.70      # 高红度时需结合RAG确认
+  redness_medium: 0.50    # 略微提高阈值
+  roughness_high: 40.0    # 降低阈值，提高增生检测
+  roughness_medium: 20.0  # 降低阈值
+  whiteness: 0.12         # 降低阈值，提高白斑检测
+  purple: 0.03            # 降低阈值，提高血管瘤检测
+  position_posterior: 0.6 # 位置靠后判定阈值
+  
+  # RAG检索
+  rag_min_similarity: 0.25  # 大幅降低RAG阈值（从0.45降到0.25）
+  rag_top_k: 10             # 增加检索数量（从5增到10）
+
+# 模型融合权重
+fusion:
+  model_weight: 0.2
+  rag_weight: 0.8
+
+# 强检测类别（Model B高置信度时优先采信）
+strong_detection_classes:
+  - polyp
+  - nodule
+  - leuko
+  - granuloma
+  - hemangioma
+
+# 类别映射（中英文）
+class_names:
+  granuloma: "肉芽肿"
+  hemangioma: "血管瘤"
+  hyperplasia: "增生"
+  laryngitis: "喉炎"
+  leuko: "白斑"
+  nodule: "结节"
+  normal: "正常"
+  polyp: "息肉"
+
+# 训练配置
+training:
+  epochs: 100
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  patience: 30
+  
+  # YOLO训练参数
+  yolo:
+    imgsz: 640
+    batch: 4
+    workers: 0
+    amp: false
+    cache: false
+  
+  # 分类模型训练参数
+  classifier:
+    dropout: 0.3
+    focal_loss_gamma: 2.0
+    scheduler_t0: 10
+    scheduler_tmult: 2
+
+# 数据增强配置
+augmentation:
+  # YOLO增强
+  yolo:
+    degrees: 15.0
+    fliplr: 0.5
+    mosaic: 1.0
+    scale: 0.5
+    mixup: 0.1
+  
+  # 分类模型增强
+  classifier:
+    rotation: 20
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+    hue: 0.05
+    gaussian_blur_sigma: [0.1, 2.0]
+
+# 特征提取配置
+feature_expert:
+  # 红度分析 (HSV)
+  redness:
+    h_range_1: [0, 10]
+    h_range_2: [170, 180]
+    s_min: 90
+    v_min: 50
+  
+  # 白度分析
+  whiteness:
+    s_max: 40
+    v_min: 150
+  
+  # 紫色分析 (血管瘤)
+  purple:
+    h_range: [125, 155]
+    s_min: 50
+    v_min: 50
+  
+  # 纹理分析
+  texture:
+    clahe_clip_limit: 2.0
+    clahe_tile_size: [8, 8]
+    glare_threshold: 240
+    gaussian_kernel: [3, 3]
+    roughness_scale: 100.0
+
+# 可视化配置
+visualization:
+  figure_size: [14, 6]
+  dpi: 150
+  font_family: "SimHei"
+  save_format: "jpg"
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  console: true
+  file: true
