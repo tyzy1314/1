@@ -1,0 +1,44 @@
+[
+  {
+    "split": "fixed_subset",
+    "experiment": "convnext_tiny",
+    "accuracy": 0.819672131147541,
+    "error_count": 11,
+    "summary_path": "evaluation_results\\full_image_convnext_fixed\\summary.json"
+  },
+  {
+    "split": "fixed_subset",
+    "experiment": "medclip_adapter",
+    "accuracy": 0.639344262295082,
+    "error_count": 22,
+    "summary_path": "evaluation_results\\full_image_medclip_fixed\\summary.json"
+  },
+  {
+    "split": "fixed_subset",
+    "experiment": "convnext_tiny_feature_fusion",
+    "accuracy": 0.8032786885245902,
+    "error_count": 12,
+    "summary_path": "evaluation_results\\full_image_convnext_feature_fusion_fixed\\summary.json"
+  },
+  {
+    "split": "full_validation",
+    "experiment": "convnext_tiny",
+    "accuracy": 0.896551724137931,
+    "error_count": 30,
+    "summary_path": "evaluation_results\\full_image_convnext_fullval\\summary.json"
+  },
+  {
+    "split": "full_validation",
+    "experiment": "medclip_adapter",
+    "accuracy": 0.7586206896551724,
+    "error_count": 70,
+    "summary_path": "evaluation_results\\full_image_medclip_fullval\\summary.json"
+  },
+  {
+    "split": "full_validation",
+    "experiment": "convnext_tiny_feature_fusion",
+    "accuracy": 0.9137931034482759,
+    "error_count": 25,
+    "summary_path": "evaluation_results\\full_image_convnext_feature_fusion_fullval\\summary.json"
+  }
+]
